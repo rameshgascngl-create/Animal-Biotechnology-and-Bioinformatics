@@ -1,0 +1,269 @@
+{
+  "pcr": [
+    {
+      "name": [
+        "A valid run",
+        "செல்லுபடியாகும் முடிவு"
+      ],
+      "observation": [
+        "The positive control and the unknown show the expected band. The no-template control is blank.",
+        "நேர்மறைக் கட்டுப்பாட்டிலும் தெரியாத மாதிரியிலும் எதிர்பார்த்த பட்டை உள்ளது. வார்ப்புரு இல்லாத கட்டுப்பாட்டில் பட்டை இல்லை."
+      ],
+      "lanes": [
+        true,
+        false,
+        true
+      ],
+      "options": [
+        [
+          "The result supports detection of the target in the unknown.",
+          "தெரியாத மாதிரியில் இலக்கு இருப்பதை இம்முடிவு ஆதரிக்கிறது."
+        ],
+        [
+          "The run is invalid because the negative control is blank.",
+          "எதிர்மறைக் கட்டுப்பாட்டில் பட்டை இல்லாததால் இம்முடிவு செல்லாது."
+        ],
+        [
+          "Band size alone establishes the full DNA sequence.",
+          "பட்டையின் அளவு மட்டுமே முழு DNA வரிசையை உறுதிப்படுத்துகிறது."
+        ]
+      ],
+      "correct": 0,
+      "reason": [
+        "The controls behaved as expected. The matching band supports target detection. Band size alone gives limited evidence about identity.",
+        "கட்டுப்பாடுகள் எதிர்பார்த்தபடி அமைந்துள்ளன. பொருந்தும் பட்டை இலக்கு இருப்பதை ஆதரிக்கிறது. பட்டை அளவு மட்டும் அதன் அடையாளத்திற்கான வரம்புடைய சான்று."
+      ]
+    },
+    {
+      "name": [
+        "A band in the no-template control",
+        "வார்ப்புரு இல்லாத கட்டுப்பாட்டில் பட்டை"
+      ],
+      "observation": [
+        "All three sample lanes show an expected-size band, including the no-template control.",
+        "வார்ப்புரு இல்லாத கட்டுப்பாடு உட்பட மூன்று தடங்களிலும் எதிர்பார்த்த அளவுள்ள பட்டை உள்ளது."
+      ],
+      "lanes": [
+        true,
+        true,
+        true
+      ],
+      "options": [
+        [
+          "The blank control confirms the unknown result.",
+          "வெற்றுக் கட்டுப்பாடு தெரியாத மாதிரியின் முடிவை உறுதிப்படுத்துகிறது."
+        ],
+        [
+          "The unknown is inconclusive because the no-template control shows a band.",
+          "வார்ப்புரு இல்லாத கட்டுப்பாட்டில் பட்டை இருப்பதால் தெரியாத மாதிரிக்கு உறுதியான முடிவைத் தர முடியாது."
+        ],
+        [
+          "The target was certainly absent from the unknown.",
+          "தெரியாத மாதிரியில் இலக்கு நிச்சயமாக இல்லை."
+        ]
+      ],
+      "correct": 1,
+      "reason": [
+        "The unexpected control band is consistent with contamination or another unintended product. The unknown cannot be called from this run.",
+        "கட்டுப்பாட்டில் தோன்றிய எதிர்பாராத பட்டை மாசுபாடு அல்லது எதிர்பாராத விளைபொருளைக் குறிக்கலாம். இவ்வியக்கத்திலிருந்து தெரியாத மாதிரிக்கு முடிவு கூற இயலாது."
+      ]
+    },
+    {
+      "name": [
+        "A failed positive control",
+        "செயல்படாத நேர்மறைக் கட்டுப்பாடு"
+      ],
+      "observation": [
+        "The positive control has no expected band. The unknown is also blank.",
+        "நேர்மறைக் கட்டுப்பாட்டில் எதிர்பார்த்த பட்டை இல்லை. தெரியாத மாதிரியிலும் பட்டை இல்லை."
+      ],
+      "lanes": [
+        false,
+        false,
+        false
+      ],
+      "options": [
+        [
+          "The target is absent from the unknown.",
+          "தெரியாத மாதிரியில் இலக்கு இல்லை."
+        ],
+        [
+          "The run establishes an exact target concentration.",
+          "இம்முடிவு இலக்கின் துல்லியமான செறிவைத் தருகிறது."
+        ],
+        [
+          "The result is inconclusive because the positive control failed.",
+          "நேர்மறைக் கட்டுப்பாடு செயல்படாததால் உறுதியான முடிவைத் தர முடியாது."
+        ]
+      ],
+      "correct": 2,
+      "reason": [
+        "A blank positive control leaves the assay performance unconfirmed. A blank unknown is inconclusive under these conditions.",
+        "நேர்மறைக் கட்டுப்பாட்டில் பட்டை இல்லாததால் சோதனை செயல்பட்டது உறுதியாகவில்லை. இச்சூழலில் தெரியாத மாதிரியின் வெற்றுத் தடம் உறுதியான முடிவைத் தராது."
+      ]
+    }
+  ],
+  "models": [
+    {
+      "name": [
+        "Reporter expression",
+        "அறிவிப்பான் மரபணு வெளிப்பாடு"
+      ],
+      "observation": [
+        "A fictional reporter mouse gives a stronger signal in liver than in muscle. A matched animal without the reporter gives only background signal.",
+        "ஒரு கற்பனை அறிவிப்பான் எலியில் தசையைவிடக் கல்லீரலில் வலுவான ஒளிச்சைகை கிடைக்கிறது. அறிவிப்பான் இல்லாத ஒப்பீட்டு எலியில் பின்னணிச் சைகை மட்டும் கிடைக்கிறது."
+      ],
+      "table": [
+        [
+          "Liver",
+          "கல்லீரல்",
+          "80",
+          "5"
+        ],
+        [
+          "Muscle",
+          "தசை",
+          "12",
+          "5"
+        ]
+      ],
+      "options": [
+        [
+          "The reporter signal is stronger in liver under the observed conditions.",
+          "கவனிக்கப்பட்ட சூழலில் கல்லீரலில் அறிவிப்பான் சைகை வலுவாக உள்ளது."
+        ],
+        [
+          "Only liver cells contain the reporter DNA.",
+          "கல்லீரல் செல்களில் மட்டுமே அறிவிப்பான் DNA உள்ளது."
+        ],
+        [
+          "The signal proves a disease is present.",
+          "இந்தச் சைகை நோய் இருப்பதை உறுதிப்படுத்துகிறது."
+        ]
+      ],
+      "correct": 0,
+      "reason": [
+        "A reporter signal provides evidence of activity in the tissue observed. Its strength alone cannot establish DNA distribution or disease.",
+        "கவனிக்கப்பட்ட திசுவில் மரபணுச் செயல்பாட்டுக்கு அறிவிப்பான் சைகை சான்றளிக்கிறது. அதன் வலிமை மட்டும் DNA பரவலையோ நோய் இருப்பதையோ உறுதிப்படுத்தாது."
+      ]
+    },
+    {
+      "name": [
+        "A knockout phenotype",
+        "மரபணுச் செயலிழப்பு மாதிரியின் பண்புவெளிப்பாடு"
+      ],
+      "observation": [
+        "In a fictional comparison, animals with an inactive gene move less than a matched group. The two groups overlap.",
+        "ஒரு கற்பனை ஒப்பீட்டில், ஒரு மரபணு செயலிழந்த விலங்குகள் ஒப்பீட்டுக் குழுவைவிடக் குறைவாக இயங்குகின்றன. இரு குழுக்களின் மதிப்புகளிலும் ஓரளவு ஒற்றுமை உள்ளது."
+      ],
+      "options": [
+        [
+          "The gene determines every aspect of movement.",
+          "இயக்கத்தின் அனைத்து அம்சங்களையும் அந்த மரபணுவே தீர்மானிக்கிறது."
+        ],
+        [
+          "The observation supports a contribution of the gene to movement.",
+          "இயக்கத்தில் அந்த மரபணுவுக்குப் பங்கு இருப்பதை இக்கண்காணிப்பு ஆதரிக்கிறது."
+        ],
+        [
+          "The same difference is proven in humans.",
+          "இதே வேறுபாடு மனிதர்களிலும் நிரூபிக்கப்பட்டுள்ளது."
+        ]
+      ],
+      "correct": 1,
+      "reason": [
+        "The group difference supports a role for the gene in the model. Overlapping outcomes and other influences matter when interpreting the phenotype.",
+        "குழுக்களுக்கு இடையிலான வேறுபாடு, இம்மாதிரியில் மரபணுவின் பங்கை ஆதரிக்கிறது. பண்புவெளிப்பாட்டை விளக்கும்போது மதிப்புகளின் ஒற்றுமையையும் பிற காரணிகளையும் கருத்தில் கொள்ள வேண்டும்."
+      ]
+    }
+  ],
+  "applications": [
+    {
+      "name": [
+        "Biopharming",
+        "உயிரிமருந்து உற்பத்தி"
+      ],
+      "observation": [
+        "A fictional animal produces a candidate therapeutic protein in milk. The protein has been detected, but its activity and purity have yet to be assessed.",
+        "ஒரு கற்பனை விலங்கின் பாலில் மருத்துவப் பயன்பாட்டுக்குரிய ஒரு புரதம் கண்டறியப்பட்டுள்ளது. அதன் செயல்திறனும் தூய்மையும் இன்னும் மதிப்பிடப்படவில்லை."
+      ],
+      "options": [
+        [
+          "Detection is sufficient for clinical use.",
+          "கண்டறிந்தது மட்டுமே மருத்துவப் பயன்பாட்டுக்குப் போதுமானது."
+        ],
+        [
+          "Activity, identity, purity, and safety still need evidence.",
+          "செயல்திறன், அடையாளம், தூய்மை, பாதுகாப்பு ஆகியவற்றுக்குச் சான்றுகள் தேவை."
+        ],
+        [
+          "A higher yield always means a safer product.",
+          "அதிக மகசூல் எப்போதும் அதிகப் பாதுகாப்பைக் குறிக்கிறது."
+        ]
+      ],
+      "correct": 1,
+      "reason": [
+        "Biopharming can supply a candidate protein. Product characterisation and safety evidence are required for therapeutic use.",
+        "உயிரிமருந்து உற்பத்தி, பயன்பாட்டுக்குரிய புரதத்தை வழங்கலாம். மருத்துவப் பயன்பாட்டிற்கு அதன் பண்புகளும் பாதுகாப்பும் உறுதிப்படுத்தப்பட வேண்டும்."
+      ]
+    },
+    {
+      "name": [
+        "Disease modelling",
+        "நோய் ஆய்வுக்கான விலங்கு மாதிரி"
+      ],
+      "observation": [
+        "A fictional animal model reproduces one measurable feature of an inherited disorder. Several other human symptoms are absent.",
+        "ஒரு கற்பனை விலங்கு மாதிரியில் மரபுவழி நோயின் அளவிடக்கூடிய ஒரு பண்பு வெளிப்படுகிறது. மனிதர்களில் காணப்படும் பிற அறிகுறிகள் பல இதில் இல்லை."
+      ],
+      "options": [
+        [
+          "The model can address the shared feature, with limits on generalisation.",
+          "பொதுவாகக் காணப்படும் பண்பை இம்மாதிரியில் ஆராயலாம். முடிவுகளைப் பொதுமைப்படுத்துவதற்கு வரம்புகள் உள்ளன."
+        ],
+        [
+          "The model reproduces all aspects of the human disorder.",
+          "மனித நோயின் அனைத்து அம்சங்களும் இம்மாதிரியில் வெளிப்படுகின்றன."
+        ],
+        [
+          "The model proves a therapy will work in people.",
+          "ஒரு சிகிச்சை மனிதர்களில் பயனளிக்கும் என்பதை இம்மாதிரியே உறுதிப்படுத்துகிறது."
+        ]
+      ],
+      "correct": 0,
+      "reason": [
+        "A model can be fit for a specific research question. Evidence about the shared feature has a narrower scope than evidence about the full disorder.",
+        "ஒரு குறிப்பிட்ட ஆய்வுக் கேள்விக்கு மாதிரி பொருத்தமாக இருக்கலாம். பொதுவான ஒரு பண்புக்கான சான்றின் வரம்பு, முழு நோய்க்கான சான்றைவிடக் குறுகியது."
+      ]
+    },
+    {
+      "name": [
+        "Xenotransplantation evidence",
+        "பிற இன உறுப்பு மாற்றத்திற்கான சான்று"
+      ],
+      "observation": [
+        "A fictional donor tissue produces a weaker immune signal in one short laboratory comparison. Long-term function has not been evaluated.",
+        "ஒரு குறுகிய ஆய்வக ஒப்பீட்டில் கற்பனைக் கொடையாளர் திசு குறைந்த நோயெதிர்ப்புச் சைகையைத் தருகிறது. நீண்டகாலச் செயல்பாடு இன்னும் மதிப்பிடப்படவில்லை."
+      ],
+      "options": [
+        [
+          "A single immune measurement establishes clinical safety.",
+          "ஒரு நோயெதிர்ப்பு அளவீடு மருத்துவப் பாதுகாப்பை உறுதிப்படுத்துகிறது."
+        ],
+        [
+          "The result establishes that the tissue will function long term.",
+          "திசு நீண்டகாலம் செயல்படும் என்பதை இம்முடிவு உறுதிப்படுத்துகிறது."
+        ],
+        [
+          "The result is preliminary evidence about one aspect of immune compatibility.",
+          "நோயெதிர்ப்பு ஏற்புடைமையின் ஓர் அம்சத்திற்கான முதற்கட்டச் சான்று இது."
+        ]
+      ],
+      "correct": 2,
+      "reason": [
+        "The comparison addresses a limited immune outcome. Clinical interpretation would also require evidence of long-term function and safety.",
+        "இந்த ஒப்பீடு ஒரு குறிப்பிட்ட நோயெதிர்ப்பு விளைவை மட்டுமே அளவிடுகிறது. மருத்துவப் பயன்பாட்டை மதிப்பிட நீண்டகாலச் செயல்பாடு மற்றும் பாதுகாப்புக்கான சான்றுகளும் தேவை."
+      ]
+    }
+  ]
+}

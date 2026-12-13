@@ -62,6 +62,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.gasczoology.animalbiotech.i18n.Lang
+import com.gasczoology.animalbiotech.labs.LabStation
+import com.gasczoology.animalbiotech.labs.VirtualLabsScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -88,13 +90,14 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-sealed interface Screen {
+private sealed interface Screen {
     data class Reader(val topic: Topic, val targetSectionId: String? = null) : Screen
     data class QuizRun(val title: String, val key: String, val items: List<Mcq>, val timeLimitSec: Int = 0) : Screen
     data class Revision(val set: RevisionSet) : Screen
     data object Glossary : Screen
     data object Flash : Screen
     data object Search : Screen
+    data class Labs(val station: LabStation? = null, val reader: Reader? = null) : Screen
 }
 
 @Composable
@@ -116,7 +119,14 @@ fun App(store: Store) {
     var lastId by remember { mutableStateOf(store.getString("last")) }
     var bests by remember { mutableStateOf(quizzes.associate { it.file to store.best(it.file) }) }
 
-    BackHandler(enabled = screen != null) { screen = null }
+    fun closeScreen() {
+        val current = screen
+        screen = if (current is Screen.Labs) {
+            current.reader ?: current.station?.let { Screen.Labs() }
+        } else null
+    }
+
+    BackHandler(enabled = screen != null) { closeScreen() }
     val ready = if (screen == null) readyCount(cards, store) else 0
 
     when (val s = screen) {
@@ -139,6 +149,9 @@ fun App(store: Store) {
                         onSaved = { saved = store.toggle("saved", s.topic.id) },
                         onBack = { screen = null },
                         onQuiz = quiz?.let { q -> { screen = Screen.QuizRun(q.title, q.file, q.items, 0) } },
+                        onVirtualLab = LabStation.entries.firstOrNull { it.topicId == s.topic.id }?.let { lab ->
+                            { screen = Screen.Labs(lab, s) }
+                        },
                         onZoom = { zoom = it; store.putInt("zoom", it) },
                         theme = theme,
                         onTheme = { theme = it; store.putTheme(it) },
@@ -185,6 +198,13 @@ fun App(store: Store) {
             },
             onClose = { screen = null },
         )
+        is Screen.Labs -> VirtualLabsScreen(
+            station = s.station,
+            lang = lang,
+            onLang = { lang = it; store.putLang(it) },
+            onSelect = { screen = Screen.Labs(it) },
+            onBack = ::closeScreen,
+        )
         is Screen.Revision -> RevisionScreen(s.set, lang) { screen = null }
         Screen.Glossary -> GlossaryScreen(revisions, lang) { screen = null }
         Screen.Flash -> FlashcardsScreen(cards, store, lang) { screen = null }
@@ -213,6 +233,7 @@ fun App(store: Store) {
             onGlossary = { screen = Screen.Glossary },
             onFlash = { screen = Screen.Flash },
             onSearch = { screen = Screen.Search },
+            onLabs = { screen = Screen.Labs() },
             ready = ready,
             onToggleStudied = { studied = store.toggle("studied", it) },
             onToggleSaved = { saved = store.toggle("saved", it) },

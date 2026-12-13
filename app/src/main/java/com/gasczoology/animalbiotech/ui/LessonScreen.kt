@@ -108,6 +108,7 @@ fun LessonScreen(
     onPrev: (() -> Unit)? = null,
     onNext: (() -> Unit)? = null,
     eyebrow: String = "",
+    onVirtualLab: (() -> Unit)? = null,
 ) {
     val pal = readerPalette(theme)
     val scale = zoom / 100f
@@ -162,7 +163,16 @@ fun LessonScreen(
                 contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                item(key = "title") { TitlePage(chapter, lang, scale, eyebrow, onLang) }
+                item(key = "title") {
+                    Column {
+                        TitlePage(chapter, lang, scale, eyebrow, onLang)
+                        if (onVirtualLab != null) {
+                            TextButton(onClick = onVirtualLab, modifier = Modifier.fillMaxWidth()) {
+                                Text(tr(lang, "Open virtual lab", "மெய்நிகர் ஆய்வகத்தைத் திற"), fontFamily = tamil)
+                            }
+                        }
+                    }
+                }
                 entries.forEach { e ->
                     when (e) {
                         is Entry.Header -> item(key = "sh-${e.si}") {

@@ -85,6 +85,7 @@ fun HomeScaffold(
     onGlossary: () -> Unit,
     onFlash: () -> Unit,
     onSearch: () -> Unit,
+    onLabs: () -> Unit,
     ready: Int,
     onQuiz: (String, String, List<Mcq>, Int) -> Unit,
 ) {
@@ -118,7 +119,7 @@ fun HomeScaffold(
     ) { inner ->
         Column(Modifier.fillMaxSize().padding(inner)) {
             when (tab) {
-                0 -> HomeTab(lang, units, quizzes, revisions, studied, saved, lastId, ready, onOpen, onToggleStudied, onToggleSaved, onTab, onFlash, onGlossary, onSearch)
+                0 -> HomeTab(lang, units, quizzes, revisions, studied, saved, lastId, ready, onOpen, onToggleStudied, onToggleSaved, onTab, onFlash, onGlossary, onSearch, onLabs)
                 1 -> ReviseTab(revisions, onRevision, onGlossary, onFlash, onSearch, ready, lang)
                 2 -> QuizTab(lang, quizzes, bests, wrongIds, titleTa, onQuiz)
                 3 -> SavedTab(lang, units, studied, saved, onOpen, onToggleStudied, onToggleSaved)
@@ -161,7 +162,7 @@ fun HomeTab(
     lang: Lang, units: List<UnitInfo>, quizzes: List<QuizSet>, revisions: List<RevisionSet>,
     studied: Set<String>, saved: Set<String>, lastId: String, ready: Int,
     onOpen: (Topic) -> Unit, onToggleStudied: (String) -> Unit, onToggleSaved: (String) -> Unit,
-    onTab: (Int) -> Unit, onFlash: () -> Unit, onGlossary: () -> Unit, onSearch: () -> Unit,
+    onTab: (Int) -> Unit, onFlash: () -> Unit, onGlossary: () -> Unit, onSearch: () -> Unit, onLabs: () -> Unit,
 ) {
     val total = units.sumOf { it.topics.size }
     val done = units.sumOf { u -> u.topics.count { it.id in studied } }
@@ -209,6 +210,16 @@ fun HomeTab(
                 Tile(lang, "🗂", "Flashcards", "நினைவட்டைகள்", UnitAccents[2].second, w) { onFlash() }
                 Tile(lang, "🔤", "Glossary", "கலைச்சொற்கள்", UnitAccents[3].second, w) { onGlossary() }
                 Tile(lang, "🔍", "Search", "தேடல்", UnitAccents[4].second, w) { onSearch() }
+            }
+        }
+        item(key = "virtual-labs") {
+            Column(Modifier.padding(horizontal = 16.dp)) {
+                QuizRow(
+                    tr(lang, "Virtual laboratory", "மெய்நிகர் ஆய்வகம்"),
+                    tr(lang, "Four interactive exercises", "நான்கு ஊடாடும் பயிற்சிகள்"),
+                    null,
+                    onLabs,
+                )
             }
         }
         units.forEachIndexed { idx, u ->
